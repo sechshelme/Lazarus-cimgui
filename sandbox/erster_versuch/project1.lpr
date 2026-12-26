@@ -2,133 +2,131 @@ program project1;
 
 uses
   fp_cimgui,
-  fp_cimgui_impl;
+  fp_cimgui_impl,
+SysUtils, GL,
+fp_glfw3;
+
+// gcc main_backend.c -o main -lcimgui -lglfw -lGL
+
+function ImVec2(x, y: Single): TImVec2; inline;
+begin
+  Result.x := x;
+  Result.y := y;
+end;
 
   procedure main;
+  var
+    window: PGLFWwindow;
+    io: PImGuiIO;
+    clear_color: array[0..2] of Single = (0.15, 0.18, 0.22);
+    slider_val: Single = 42.0;
+    counter: LongInt = 0;
+    text_buf: array[0..127] of AnsiChar;
+    log_buf: array[0..4095] of AnsiChar;
+    new_entry: AnsiString;
+    current_len: SizeInt;
+    display_w, display_h: LongInt;
+
   begin
+    if glfwInit() = 0 then
+      Halt(1);
 
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 0);
 
+    window := glfwCreateWindow(900, 600, 'CImGui + GLFW3 + OpenGL3 (Lazarus)', nil, nil);
+    if window = nil then
+    begin
+      glfwTerminate();
+      Halt(1);
+    end;
 
-    // gcc main_backend.c -o main -lcimgui -lglfw -lGL
+    glfwMakeContextCurrent(window);
+    glfwSwapInterval(1);
 
-    // sudo cp /home/tux/Schreibtisch/von_Git/cimgui/cimgui/*.h /usr/local/include/
+    igCreateContext(nil);
+    io := igGetIO_Nil();
+    ImGui_ImplGlfw_InitForOpenGL(window, True);
+    ImGui_ImplOpenGL3_Init('#version 130');
 
+    // Startwerte in die C-Char-Puffer kopieren
+    StrPCopy(text_buf, 'Hallo aus Free Pascal!');
+    StrPCopy(log_buf, 'Bereit für Ausgaben...' + LineEnding);
 
-    // gcc main_backend.c -o main -lcimgui -lglfw -lGL
+    while glfwWindowShouldClose(window) = 0 do
+    begin
+      glfwPollEvents();
 
-    #define CIMGUI_DEFINE_ENUMS_AND_STRUCTS
-    #define CIMGUI_USE_GLFW
-    #define CIMGUI_USE_OPENGL3
-    #include "cimgui.h"
-    #include "cimgui_impl.h"
-    #include <GLFW/glfw3.h>
-    #include <stdio.h>
-    #include <string.h>
+      ImGui_ImplOpenGL3_NewFrame();
+      ImGui_ImplGlfw_NewFrame();
+      igNewFrame();
 
-    int main(void) {
-        if (!glfwInit()) return 1;
+      igBegin('Pascal-Steuerung', nil, 0);
+      igText('Jetzt sauber mit offiziellen Backends!');
+      igSliderFloat('Regler', @slider_val, 0.0, 100.0, '%.1f', 0);
+      igColorEdit3('Hintergrund', @clear_color[0], 0);
 
-        glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
-        glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 0);
+      if igButton('Klick mich', ImVec2(0, 0)) then
+        Inc(counter);
 
-        GLFWwindow* window = glfwCreateWindow(900, 600, "CImGui + GLFW3 + OpenGL3", NULL, NULL);
-        if (!window) {
-            glfwTerminate();
-            return 1;
-        }
-        glfwMakeContextCurrent(window);
-        glfwSwapInterval(1);
+      igSameLine(0.0, -1.0);
+      igText('Klicks: %d', counter);
 
-        igCreateContext(NULL);
-        ImGuiIO* io = igGetIO_Nil();
-        ImGui_ImplGlfw_InitForOpenGL(window, true);
-        ImGui_ImplOpenGL3_Init("#version 130");
+      igInputText('Eingabe', @text_buf[0], SizeOf(text_buf), 0, nil, nil);
 
-        // Zustandsvariablen für die Widgets
-        float clear_color[3] = {0.15f, 0.18f, 0.22f};
-        float slider_val = 42.0f;
-        int counter = 0;
-        char text_buf[128] = "Hallo aus reinem C!";
+      // Button schreibt den aktuellen Status ins GUI-Log-Widget
+      if igButton('Werte ausgeben', ImVec2(0, 0)) then
+      begin
+        current_len := StrLen(log_buf);
+        if current_len > SizeOf(log_buf) - 256 then
+        begin
+          log_buf[0] := #0;
+          current_len := 0;
+        end;
 
-        // Puffer für das Ausgabe-Widget in der GUI
-        char log_buf[4096] = "Bereit für Ausgaben...\n";
+        new_entry := Format(
+          '--- Aktueller Status ---' + LineEnding +
+          'Regler: %.1f' + LineEnding +
+          'Text:   %s' + LineEnding +
+          'Klicks: %d' + LineEnding +
+          'Farbe:  R=%.2f, G=%.2f, B=%.2f' + LineEnding + LineEnding,
+          [slider_val, AnsiString(PChar(@text_buf[0])), counter,
+           clear_color[0], clear_color[1], clear_color[2]]
+        );
 
-        while (!glfwWindowShouldClose(window)) {
-            glfwPollEvents();
+        StrLCopy(@log_buf[current_len], PChar(new_entry), SizeOf(log_buf) - current_len - 1);
+      end;
 
-            ImGui_ImplOpenGL3_NewFrame();
-            ImGui_ImplGlfw_NewFrame();
-            igNewFrame();
+      igSameLine(0.0, -1.0);
+      if igButton('Log leeren', ImVec2(0, 0)) then
+        log_buf[0] := #0;
 
-            igBegin("C-Steuerung", NULL, 0);
-            igText("Jetzt sauber mit offiziellen Backends!");
-            igSliderFloat("Regler", &slider_val, 0.0f, 100.0f, "%.1f", 0);
-            igColorEdit3("Hintergrund", clear_color, 0);
+      igSeparator();
+      igText('Ausgabe:');
+      igInputTextMultiline('##log', @log_buf[0], SizeOf(log_buf),
+                           ImVec2(-1.0, 180.0),
+                           ImGuiInputTextFlags_ReadOnly, nil, nil);
 
-            if (igButton("Klick mich", (ImVec2){0, 0})) {
-                counter++;
-            }
-            igSameLine(0.0f, -1.0f);
-            igText("Klicks: %d", counter);
+      igText('FPS: %.1f', io^.Framerate);
+      igEnd();
 
-            igInputText("Eingabe", text_buf, sizeof(text_buf), 0, NULL, NULL);
+      igRender();
+      glfwGetFramebufferSize(window, @display_w, @display_h);
+      glViewport(0, 0, display_w, display_h);
+      glClearColor(clear_color[0], clear_color[1], clear_color[2], 1.0);
+      glClear(GL_COLOR_BUFFER_BIT);
+      ImGui_ImplOpenGL3_RenderDrawData(igGetDrawData());
 
-            // Button schreibt den aktuellen Status ins GUI-Log-Widget
-            if (igButton("Werte ausgeben", (ImVec2){0, 0})) {
-                size_t len = strlen(log_buf);
-                // Falls der Puffer fast voll ist, Platz machen (oder oben leeren)
-                if (len > sizeof(log_buf) - 256) {
-                    log_buf[0] = '\0';
-                    len = 0;
-                }
-                snprintf(log_buf + len, sizeof(log_buf) - len,
-                         "--- Aktueller Status ---\n"
-                         "Regler: %.1f\n"
-                         "Text:   %s\n"
-                         "Klicks: %d\n"
-                         "Farbe:  R=%.2f, G=%.2f, B=%.2f\n\n",
-                         slider_val, text_buf, counter,
-                         clear_color[0], clear_color[1], clear_color[2]);
-            }
+      glfwSwapBuffers(window);
+    end;
 
-            igSameLine(0.0f, -1.0f);
-            if (igButton("Log leeren", (ImVec2){0, 0})) {
-                log_buf[0] = '\0';
-            }
-
-            igSeparator();
-            igText("Ausgabe:");
-            // Mehrzeiliges, schreibgeschütztes Ausgabefeld (Breite: -1 = volle Breite, Höhe: 180px)
-            igInputTextMultiline("##log", log_buf, sizeof(log_buf),
-                                 (ImVec2){-1.0f, 180.0f},
-                                 ImGuiInputTextFlags_ReadOnly, NULL, NULL);
-
-            igText("FPS: %.1f", io->Framerate);
-            igEnd();
-
-            igRender();
-            int display_w, display_h;
-            glfwGetFramebufferSize(window, &display_w, &display_h);
-            glViewport(0, 0, display_w, display_h);
-            glClearColor(clear_color[0], clear_color[1], clear_color[2], 1.0f);
-            glClear(GL_COLOR_BUFFER_BIT);
-            ImGui_ImplOpenGL3_RenderDrawData(igGetDrawData());
-
-            glfwSwapBuffers(window);
-        }
-
-        ImGui_ImplOpenGL3_Shutdown();
-        ImGui_ImplGlfw_Shutdown();
-        igDestroyContext(NULL);
-        glfwDestroyWindow(window);
-        glfwTerminate();
-        return 0;
-    }
-
+    ImGui_ImplOpenGL3_Shutdown();
+    ImGui_ImplGlfw_Shutdown();
+    igDestroyContext(nil);
+    glfwDestroyWindow(window);
+    glfwTerminate();
   end;
 
   begin
     main;
-  end;
-
 end.

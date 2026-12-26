@@ -10,31 +10,41 @@ fp_glfw3;
 {$define CIMGUI_USE_GLFW}
 {$define CIMGUI_USE_OPENGL3}
 
+const
+  {$IFDEF Linux}
+  libcimgui_glfw = 'cimgui_glfw';
+  {$ENDIF}
+
+  {$IFDEF Windows}
+  libcimgui_glfw = 'cimgui_glfw.dll';
+  {$ENDIF}
+
+
 {$IFDEF FPC}
 {$PACKRECORDS C}
 {$ENDIF}
 
 
 {$ifdef CIMGUI_USE_GLFW}
-procedure ImGui_ImplGlfw_CharCallback(window:PGLFWwindow; c:dword);cdecl;external libcimgui;
-procedure ImGui_ImplGlfw_CursorEnterCallback(window:PGLFWwindow; entered:longint);cdecl;external libcimgui;
-procedure ImGui_ImplGlfw_CursorPosCallback(window:PGLFWwindow; x:double; y:double);cdecl;external libcimgui;
-function ImGui_ImplGlfw_GetContentScaleForMonitor(monitor:PGLFWmonitor):single;cdecl;external libcimgui;
-function ImGui_ImplGlfw_GetContentScaleForWindow(window:PGLFWwindow):single;cdecl;external libcimgui;
-function ImGui_ImplGlfw_InitForOpenGL(window:PGLFWwindow; install_callbacks:Boolean):Boolean;cdecl;external libcimgui;
-function ImGui_ImplGlfw_InitForOther(window:PGLFWwindow; install_callbacks:Boolean):Boolean;cdecl;external libcimgui;
-function ImGui_ImplGlfw_InitForVulkan(window:PGLFWwindow; install_callbacks:Boolean):Boolean;cdecl;external libcimgui;
-procedure ImGui_ImplGlfw_InstallCallbacks(window:PGLFWwindow);cdecl;external libcimgui;
-procedure ImGui_ImplGlfw_KeyCallback(window:PGLFWwindow; key:longint; scancode:longint; action:longint; mods:longint);cdecl;external libcimgui;
-procedure ImGui_ImplGlfw_MonitorCallback(monitor:PGLFWmonitor; event:longint);cdecl;external libcimgui;
-procedure ImGui_ImplGlfw_MouseButtonCallback(window:PGLFWwindow; button:longint; action:longint; mods:longint);cdecl;external libcimgui;
-procedure ImGui_ImplGlfw_NewFrame;cdecl;external libcimgui;
-procedure ImGui_ImplGlfw_RestoreCallbacks(window:PGLFWwindow);cdecl;external libcimgui;
-procedure ImGui_ImplGlfw_ScrollCallback(window:PGLFWwindow; xoffset:double; yoffset:double);cdecl;external libcimgui;
-procedure ImGui_ImplGlfw_SetCallbacksChainForAllWindows(chain_for_all_windows:Boolean);cdecl;external libcimgui;
-procedure ImGui_ImplGlfw_Shutdown;cdecl;external libcimgui;
-procedure ImGui_ImplGlfw_Sleep(milliseconds:longint);cdecl;external libcimgui;
-procedure ImGui_ImplGlfw_WindowFocusCallback(window:PGLFWwindow; focused:longint);cdecl;external libcimgui;
+procedure ImGui_ImplGlfw_CharCallback(window:PGLFWwindow; c:dword);cdecl;external libcimgui_glfw;
+procedure ImGui_ImplGlfw_CursorEnterCallback(window:PGLFWwindow; entered:longint);cdecl;external libcimgui_glfw;
+procedure ImGui_ImplGlfw_CursorPosCallback(window:PGLFWwindow; x:double; y:double);cdecl;external libcimgui_glfw;
+function ImGui_ImplGlfw_GetContentScaleForMonitor(monitor:PGLFWmonitor):single;cdecl;external libcimgui_glfw;
+function ImGui_ImplGlfw_GetContentScaleForWindow(window:PGLFWwindow):single;cdecl;external libcimgui_glfw;
+function ImGui_ImplGlfw_InitForOpenGL(window:PGLFWwindow; install_callbacks:Boolean):Boolean;cdecl;external libcimgui_glfw;
+function ImGui_ImplGlfw_InitForOther(window:PGLFWwindow; install_callbacks:Boolean):Boolean;cdecl;external libcimgui_glfw;
+function ImGui_ImplGlfw_InitForVulkan(window:PGLFWwindow; install_callbacks:Boolean):Boolean;cdecl;external libcimgui_glfw;
+procedure ImGui_ImplGlfw_InstallCallbacks(window:PGLFWwindow);cdecl;external libcimgui_glfw;
+procedure ImGui_ImplGlfw_KeyCallback(window:PGLFWwindow; key:longint; scancode:longint; action:longint; mods:longint);cdecl;external libcimgui_glfw;
+procedure ImGui_ImplGlfw_MonitorCallback(monitor:PGLFWmonitor; event:longint);cdecl;external libcimgui_glfw;
+procedure ImGui_ImplGlfw_MouseButtonCallback(window:PGLFWwindow; button:longint; action:longint; mods:longint);cdecl;external libcimgui_glfw;
+procedure ImGui_ImplGlfw_NewFrame;cdecl;external libcimgui_glfw;
+procedure ImGui_ImplGlfw_RestoreCallbacks(window:PGLFWwindow);cdecl;external libcimgui_glfw;
+procedure ImGui_ImplGlfw_ScrollCallback(window:PGLFWwindow; xoffset:double; yoffset:double);cdecl;external libcimgui_glfw;
+procedure ImGui_ImplGlfw_SetCallbacksChainForAllWindows(chain_for_all_windows:Boolean);cdecl;external libcimgui_glfw;
+procedure ImGui_ImplGlfw_Shutdown;cdecl;external libcimgui_glfw;
+procedure ImGui_ImplGlfw_Sleep(milliseconds:longint);cdecl;external libcimgui_glfw;
+procedure ImGui_ImplGlfw_WindowFocusCallback(window:PGLFWwindow; focused:longint);cdecl;external libcimgui_glfw;
 {$endif}
 
 {$ifdef CIMGUI_USE_OPENGL3}
@@ -311,8 +321,6 @@ procedure ImGui_ImplVulkan_SetMinImageCount(min_image_count:Tuint32_t);cdecl;ext
 procedure ImGui_ImplVulkan_Shutdown;cdecl;external libcimgui;
 procedure ImGui_ImplVulkan_UpdateTexture(tex:PImTextureData);cdecl;external libcimgui;
 {$endif}
-{$endif}
-{CIMGUI_IMPL_DEFINED }
 
 // === Konventiert am: 25-12-26 17:20:28 ===
 

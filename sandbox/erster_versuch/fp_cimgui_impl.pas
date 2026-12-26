@@ -10,31 +10,42 @@ fp_glfw3;
 {$define CIMGUI_USE_GLFW}
 {$define CIMGUI_USE_OPENGL3}
 
+const
+  {$IFDEF Linux}
+  libcimgui_glfw = 'cimgui_glfw';
+  libcimgui_opengl3 = 'cimgui_opengl3';
+  {$ENDIF}
+
+  {$IFDEF Windows}
+  libcimgui_glfw = 'cimgui_glfw.dll';
+  {$ENDIF}
+
+
 {$IFDEF FPC}
 {$PACKRECORDS C}
 {$ENDIF}
 
 
 {$ifdef CIMGUI_USE_GLFW}
-procedure ImGui_ImplGlfw_CharCallback(window:PGLFWwindow; c:dword);cdecl;external libcimgui;
-procedure ImGui_ImplGlfw_CursorEnterCallback(window:PGLFWwindow; entered:longint);cdecl;external libcimgui;
-procedure ImGui_ImplGlfw_CursorPosCallback(window:PGLFWwindow; x:double; y:double);cdecl;external libcimgui;
-function ImGui_ImplGlfw_GetContentScaleForMonitor(monitor:PGLFWmonitor):single;cdecl;external libcimgui;
-function ImGui_ImplGlfw_GetContentScaleForWindow(window:PGLFWwindow):single;cdecl;external libcimgui;
-function ImGui_ImplGlfw_InitForOpenGL(window:PGLFWwindow; install_callbacks:Boolean):Boolean;cdecl;external libcimgui;
-function ImGui_ImplGlfw_InitForOther(window:PGLFWwindow; install_callbacks:Boolean):Boolean;cdecl;external libcimgui;
-function ImGui_ImplGlfw_InitForVulkan(window:PGLFWwindow; install_callbacks:Boolean):Boolean;cdecl;external libcimgui;
-procedure ImGui_ImplGlfw_InstallCallbacks(window:PGLFWwindow);cdecl;external libcimgui;
-procedure ImGui_ImplGlfw_KeyCallback(window:PGLFWwindow; key:longint; scancode:longint; action:longint; mods:longint);cdecl;external libcimgui;
-procedure ImGui_ImplGlfw_MonitorCallback(monitor:PGLFWmonitor; event:longint);cdecl;external libcimgui;
-procedure ImGui_ImplGlfw_MouseButtonCallback(window:PGLFWwindow; button:longint; action:longint; mods:longint);cdecl;external libcimgui;
-procedure ImGui_ImplGlfw_NewFrame;cdecl;external libcimgui;
-procedure ImGui_ImplGlfw_RestoreCallbacks(window:PGLFWwindow);cdecl;external libcimgui;
-procedure ImGui_ImplGlfw_ScrollCallback(window:PGLFWwindow; xoffset:double; yoffset:double);cdecl;external libcimgui;
-procedure ImGui_ImplGlfw_SetCallbacksChainForAllWindows(chain_for_all_windows:Boolean);cdecl;external libcimgui;
-procedure ImGui_ImplGlfw_Shutdown;cdecl;external libcimgui;
-procedure ImGui_ImplGlfw_Sleep(milliseconds:longint);cdecl;external libcimgui;
-procedure ImGui_ImplGlfw_WindowFocusCallback(window:PGLFWwindow; focused:longint);cdecl;external libcimgui;
+procedure ImGui_ImplGlfw_CharCallback(window:PGLFWwindow; c:dword);cdecl;external libcimgui_glfw;
+procedure ImGui_ImplGlfw_CursorEnterCallback(window:PGLFWwindow; entered:longint);cdecl;external libcimgui_glfw;
+procedure ImGui_ImplGlfw_CursorPosCallback(window:PGLFWwindow; x:double; y:double);cdecl;external libcimgui_glfw;
+function ImGui_ImplGlfw_GetContentScaleForMonitor(monitor:PGLFWmonitor):single;cdecl;external libcimgui_glfw;
+function ImGui_ImplGlfw_GetContentScaleForWindow(window:PGLFWwindow):single;cdecl;external libcimgui_glfw;
+function ImGui_ImplGlfw_InitForOpenGL(window:PGLFWwindow; install_callbacks:Boolean):Boolean;cdecl;external libcimgui_glfw;
+function ImGui_ImplGlfw_InitForOther(window:PGLFWwindow; install_callbacks:Boolean):Boolean;cdecl;external libcimgui_glfw;
+function ImGui_ImplGlfw_InitForVulkan(window:PGLFWwindow; install_callbacks:Boolean):Boolean;cdecl;external libcimgui_glfw;
+procedure ImGui_ImplGlfw_InstallCallbacks(window:PGLFWwindow);cdecl;external libcimgui_glfw;
+procedure ImGui_ImplGlfw_KeyCallback(window:PGLFWwindow; key:longint; scancode:longint; action:longint; mods:longint);cdecl;external libcimgui_glfw;
+procedure ImGui_ImplGlfw_MonitorCallback(monitor:PGLFWmonitor; event:longint);cdecl;external libcimgui_glfw;
+procedure ImGui_ImplGlfw_MouseButtonCallback(window:PGLFWwindow; button:longint; action:longint; mods:longint);cdecl;external libcimgui_glfw;
+procedure ImGui_ImplGlfw_NewFrame;cdecl;external libcimgui_glfw;
+procedure ImGui_ImplGlfw_RestoreCallbacks(window:PGLFWwindow);cdecl;external libcimgui_glfw;
+procedure ImGui_ImplGlfw_ScrollCallback(window:PGLFWwindow; xoffset:double; yoffset:double);cdecl;external libcimgui_glfw;
+procedure ImGui_ImplGlfw_SetCallbacksChainForAllWindows(chain_for_all_windows:Boolean);cdecl;external libcimgui_glfw;
+procedure ImGui_ImplGlfw_Shutdown;cdecl;external libcimgui_glfw;
+procedure ImGui_ImplGlfw_Sleep(milliseconds:longint);cdecl;external libcimgui_glfw;
+procedure ImGui_ImplGlfw_WindowFocusCallback(window:PGLFWwindow; focused:longint);cdecl;external libcimgui_glfw;
 {$endif}
 
 {$ifdef CIMGUI_USE_OPENGL3}
@@ -47,15 +58,15 @@ type
       CurrentTexParameterFilter : dword;
     end;
 
-function ImGui_ImplOpenGL3_CreateDeviceObjects:Boolean;cdecl;external libcimgui;
-procedure ImGui_ImplOpenGL3_DestroyDeviceObjects;cdecl;external libcimgui;
-function ImGui_ImplOpenGL3_GetRenderState:PImGui_ImplOpenGL3_RenderState;cdecl;external libcimgui;
-function ImGui_ImplOpenGL3_Init(glsl_version:Pchar):Boolean;cdecl;external libcimgui;
-procedure ImGui_ImplOpenGL3_NewFrame;cdecl;external libcimgui;
-procedure ImGui_ImplOpenGL3_RenderDrawData(draw_data:PImDrawData);cdecl;external libcimgui;
-procedure ImGui_ImplOpenGL3_SetClipOrigin(gl_clip_origin:dword);cdecl;external libcimgui;
-procedure ImGui_ImplOpenGL3_Shutdown;cdecl;external libcimgui;
-procedure ImGui_ImplOpenGL3_UpdateTexture(tex:PImTextureData);cdecl;external libcimgui;
+function ImGui_ImplOpenGL3_CreateDeviceObjects:Boolean;cdecl;external libcimgui_opengl3;
+procedure ImGui_ImplOpenGL3_DestroyDeviceObjects;cdecl;external libcimgui_opengl3;
+function ImGui_ImplOpenGL3_GetRenderState:PImGui_ImplOpenGL3_RenderState;cdecl;external libcimgui_opengl3;
+function ImGui_ImplOpenGL3_Init(glsl_version:Pchar):Boolean;cdecl;external libcimgui_opengl3;
+procedure ImGui_ImplOpenGL3_NewFrame;cdecl;external libcimgui_opengl3;
+procedure ImGui_ImplOpenGL3_RenderDrawData(draw_data:PImDrawData);cdecl;external libcimgui_opengl3;
+procedure ImGui_ImplOpenGL3_SetClipOrigin(gl_clip_origin:dword);cdecl;external libcimgui_opengl3;
+procedure ImGui_ImplOpenGL3_Shutdown;cdecl;external libcimgui_opengl3;
+procedure ImGui_ImplOpenGL3_UpdateTexture(tex:PImTextureData);cdecl;external libcimgui_opengl3;
 {$endif}
 
 {$ifdef CIMGUI_USE_OPENGL2}
