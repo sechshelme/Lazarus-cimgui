@@ -23,6 +23,7 @@ const
 {$ENDIF}
 
 
+{$ifdef CIMGUI_USE_GLFW}
 procedure ImGui_ImplGlfw_CharCallback(window:PGLFWwindow; c:dword);cdecl;external libcimgui;
 procedure ImGui_ImplGlfw_CursorEnterCallback(window:PGLFWwindow; entered:longint);cdecl;external libcimgui;
 procedure ImGui_ImplGlfw_CursorPosCallback(window:PGLFWwindow; x:double; y:double);cdecl;external libcimgui;
@@ -43,8 +44,8 @@ procedure ImGui_ImplGlfw_Shutdown;cdecl;external libcimgui;
 procedure ImGui_ImplGlfw_Sleep(milliseconds:longint);cdecl;external libcimgui;
 procedure ImGui_ImplGlfw_WindowFocusCallback(window:PGLFWwindow; focused:longint);cdecl;external libcimgui;
 {$endif}
+
 {$ifdef CIMGUI_USE_OPENGL3}
-{$ifdef CIMGUI_DEFINE_ENUMS_AND_STRUCTS}
 type
   PImGui_ImplOpenGL3_RenderState = ^TImGui_ImplOpenGL3_RenderState;
   TImGui_ImplOpenGL3_RenderState = record
@@ -53,9 +54,6 @@ type
       CurrentSampler : dword;
       CurrentTexParameterFilter : dword;
     end;
-
-{$endif}
-{CIMGUI_DEFINE_ENUMS_AND_STRUCTS }
 
 function ImGui_ImplOpenGL3_CreateDeviceObjects:Boolean;cdecl;external libcimgui;
 procedure ImGui_ImplOpenGL3_DestroyDeviceObjects;cdecl;external libcimgui;
@@ -67,8 +65,8 @@ procedure ImGui_ImplOpenGL3_SetClipOrigin(gl_clip_origin:dword);cdecl;external l
 procedure ImGui_ImplOpenGL3_Shutdown;cdecl;external libcimgui;
 procedure ImGui_ImplOpenGL3_UpdateTexture(tex:PImTextureData);cdecl;external libcimgui;
 {$endif}
-{$ifdef CIMGUI_USE_OPENGL2}
 
+{$ifdef CIMGUI_USE_OPENGL2}
 function ImGui_ImplOpenGL2_CreateDeviceObjects:Boolean;cdecl;external libcimgui;
 procedure ImGui_ImplOpenGL2_DestroyDeviceObjects;cdecl;external libcimgui;
 function ImGui_ImplOpenGL2_Init:Boolean;cdecl;external libcimgui;
