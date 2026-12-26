@@ -3,6 +3,7 @@ unit fp_cimgui_impl;
 interface
 
 uses
+fp_cimgui,
 fp_glfw3;
 
 
@@ -310,8 +311,6 @@ procedure ImGui_ImplVulkan_SetMinImageCount(min_image_count:Tuint32_t);cdecl;ext
 procedure ImGui_ImplVulkan_Shutdown;cdecl;external libcimgui;
 procedure ImGui_ImplVulkan_UpdateTexture(tex:PImTextureData);cdecl;external libcimgui;
 {$endif}
-{$endif}
-{CIMGUI_IMPL_DEFINED }
 
 // === Konventiert am: 25-12-26 17:20:28 ===
 

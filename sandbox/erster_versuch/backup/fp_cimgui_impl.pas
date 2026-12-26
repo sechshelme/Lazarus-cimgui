@@ -3,20 +3,12 @@ unit fp_cimgui_impl;
 interface
 
 uses
+fp_cimgui,
 fp_glfw3;
 
 
 {$define CIMGUI_USE_GLFW}
 {$define CIMGUI_USE_OPENGL3}
-
-const
-  {$IFDEF Linux}
-  libcimgui = 'cimgui';
-  {$ENDIF}
-
-  {$IFDEF Windows}
-  libcimgui = 'cimgui.dll';
-  {$ENDIF}
 
 {$IFDEF FPC}
 {$PACKRECORDS C}
