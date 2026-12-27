@@ -1,5 +1,16 @@
 program project1;
 
+{$define CIMGUI_USE_GLFW}
+{$define CIMGUI_USE_OPENGL3}
+
+{$define CIMGUI_USE_OPENGL2}
+{$define CIMGUI_USE_SDL2}
+{$define CIMGUI_USE_SDL3}
+
+{$define CIMGUI_USE_VULKAN}
+
+
+
 uses
   fp_cimgui,
   fp_cimgui_impl,
@@ -53,8 +64,7 @@ end;
     StrPCopy(text_buf, 'Hallo aus Free Pascal!');
     StrPCopy(log_buf, 'Bereit für Ausgaben...' + LineEnding);
 
-    while glfwWindowShouldClose(window) = 0 do
-    begin
+    while glfwWindowShouldClose(window) = 0 do begin
       glfwPollEvents();
 
       ImGui_ImplOpenGL3_NewFrame();
@@ -74,9 +84,7 @@ end;
 
       igInputText('Eingabe', @text_buf[0], SizeOf(text_buf), 0, nil, nil);
 
-      // Button schreibt den aktuellen Status ins GUI-Log-Widget
-      if igButton('Werte ausgeben', ImVec2(0, 0)) then
-      begin
+      if igButton('Werte ausgeben', ImVec2(0, 0)) then begin
         current_len := StrLen(log_buf);
         if current_len > SizeOf(log_buf) - 256 then
         begin
@@ -125,7 +133,7 @@ end;
     igDestroyContext(nil);
     glfwDestroyWindow(window);
     glfwTerminate();
-  end.
+  end;
 
   begin
     main;

@@ -5,6 +5,7 @@ interface
 type
   Tsize_t = SizeUInt;
   Psize_t = ^Tsize_t;
+
   PFILE = type Pointer;
 
   Tva_list = type Pointer; // ????

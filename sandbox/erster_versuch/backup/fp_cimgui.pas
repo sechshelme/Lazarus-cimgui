@@ -5,6 +5,9 @@ interface
 type
   Tsize_t = SizeUInt;
   Psize_t = ^Tsize_t;
+
+  Tuint32_t=UInt32;
+
   PFILE = type Pointer;
 
   Tva_list = type Pointer; // ????
@@ -4615,33 +4618,27 @@ function igGetID_StrStr(str_id_begin: Pchar; str_id_end: Pchar): TImGuiID; cdecl
 function igGetID_Ptr(ptr_id: pointer): TImGuiID; cdecl; external libcimgui;
 function igGetID_Int(int_id: longint): TImGuiID; cdecl; external libcimgui;
 procedure igTextUnformatted(text: Pchar; text_end: Pchar); cdecl; external libcimgui;
-procedure igText(fmt: Pchar; args: array of const); cdecl; external libcimgui;
-procedure igText(fmt: Pchar); cdecl; external libcimgui;
+procedure igText(fmt: Pchar); cdecl; varargs; external libcimgui;
 procedure igText0(fmt: Pchar); cdecl; external libcimgui;
 
 procedure igTextV(fmt: Pchar; args: Tva_list); cdecl; external libcimgui;
-procedure igTextColored(col: TImVec4_c; fmt: Pchar; args: array of const); cdecl; external libcimgui;
-procedure igTextColored(col: TImVec4_c; fmt: Pchar); cdecl; external libcimgui;
+procedure igTextColored(col: TImVec4_c; fmt: Pchar); cdecl; varargs; external libcimgui;
 procedure igTextColored0(col: TImVec4_c; fmt: Pchar); cdecl; external libcimgui;
 
 procedure igTextColoredV(col: TImVec4_c; fmt: Pchar; args: Tva_list); cdecl; external libcimgui;
-procedure igTextDisabled(fmt: Pchar; args: array of const); cdecl; external libcimgui;
-procedure igTextDisabled(fmt: Pchar); cdecl; external libcimgui;
+procedure igTextDisabled(fmt: Pchar); cdecl; varargs; external libcimgui;
 procedure igTextDisabled0(fmt: Pchar); cdecl; external libcimgui;
 
 procedure igTextDisabledV(fmt: Pchar; args: Tva_list); cdecl; external libcimgui;
-procedure igTextWrapped(fmt: Pchar; args: array of const); cdecl; external libcimgui;
-procedure igTextWrapped(fmt: Pchar); cdecl; external libcimgui;
+procedure igTextWrapped(fmt: Pchar); cdecl; varargs; external libcimgui;
 procedure igTextWrapped0(fmt: Pchar); cdecl; external libcimgui;
 
 procedure igTextWrappedV(fmt: Pchar; args: Tva_list); cdecl; external libcimgui;
-procedure igLabelText(_label: Pchar; fmt: Pchar; args: array of const); cdecl; external libcimgui;
-procedure igLabelText(_label: Pchar; fmt: Pchar); cdecl; external libcimgui;
+procedure igLabelText(_label: Pchar; fmt: Pchar); cdecl;varargs; external libcimgui;
 procedure igLabelText0(_label: Pchar; fmt: Pchar); cdecl; external libcimgui;
 
 procedure igLabelTextV(_label: Pchar; fmt: Pchar; args: Tva_list); cdecl; external libcimgui;
-procedure igBulletText(fmt: Pchar; args: array of const); cdecl; external libcimgui;
-procedure igBulletText(fmt: Pchar); cdecl; external libcimgui;
+procedure igBulletText(fmt: Pchar); cdecl;varargs; external libcimgui;
 procedure igBulletText0(fmt: Pchar); cdecl; external libcimgui;
 
 procedure igBulletTextV(fmt: Pchar; args: Tva_list); cdecl; external libcimgui;
