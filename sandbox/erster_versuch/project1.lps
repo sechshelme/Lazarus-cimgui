@@ -7,94 +7,35 @@
       <Unit>
         <Filename Value="project1.lpr"/>
         <Loaded Value="True"/>
-        <UsageCount Value="28"/>
-        <CursorPos X="22"/>
+        <UsageCount Value="29"/>
+        <IsVisibleTab Value="True"/>
+        <TopLine Value="91"/>
+        <CursorPos X="84" Y="102"/>
       </Unit>
       <Unit>
         <Filename Value="fp_cimgui_impl.pas"/>
         <Loaded Value="True"/>
         <UsageCount Value="14"/>
-        <IsVisibleTab Value="True"/>
         <EditorIndex Value="2"/>
-        <CursorPos X="58" Y="17"/>
+        <CursorPos X="91" Y="12"/>
       </Unit>
       <Unit>
         <Filename Value="../../../GNOME/Packages_2024/glfw3_3.3.10/fp_glfw3.pas"/>
         <Loaded Value="True"/>
         <UsageCount Value="14"/>
         <EditorIndex Value="3"/>
-        <TopLine Value="320"/>
-        <CursorPos X="31" Y="340"/>
+        <CursorPos X="56" Y="15"/>
       </Unit>
       <Unit>
         <Filename Value="fp_cimgui.pas"/>
         <Loaded Value="True"/>
         <UsageCount Value="14"/>
         <EditorIndex Value="1"/>
-        <CursorPos Y="9"/>
+        <TopLine Value="4726"/>
+        <CursorPos X="48" Y="4746"/>
       </Unit>
     </Units>
     <JumpHistory HistoryIndex="29">
-      <Position>
-        <Filename Value="fp_cimgui_impl.pas"/>
-        <Caret Line="251" TopLine="244"/>
-      </Position>
-      <Position>
-        <Filename Value="fp_cimgui_impl.pas"/>
-        <Caret Line="242" Column="91" TopLine="231"/>
-      </Position>
-      <Position>
-        <Filename Value="fp_cimgui_impl.pas"/>
-        <Caret Line="261" Column="143" TopLine="118"/>
-      </Position>
-      <Position>
-        <Filename Value="fp_cimgui_impl.pas"/>
-        <Caret Line="145" TopLine="133"/>
-      </Position>
-      <Position>
-        <Filename Value="fp_cimgui_impl.pas"/>
-        <Caret Line="146" Column="44" TopLine="137"/>
-      </Position>
-      <Position>
-        <Filename Value="fp_cimgui_impl.pas"/>
-        <Caret Line="147" TopLine="128"/>
-      </Position>
-      <Position>
-        <Filename Value="fp_cimgui_impl.pas"/>
-        <Caret Line="149" TopLine="130"/>
-      </Position>
-      <Position>
-        <Filename Value="fp_cimgui_impl.pas"/>
-        <Caret Line="157" TopLine="147"/>
-      </Position>
-      <Position>
-        <Filename Value="fp_cimgui_impl.pas"/>
-        <Caret Line="153" TopLine="133"/>
-      </Position>
-      <Position>
-        <Filename Value="fp_cimgui_impl.pas"/>
-        <Caret Line="156" TopLine="136"/>
-      </Position>
-      <Position>
-        <Filename Value="fp_cimgui_impl.pas"/>
-        <Caret Line="144" Column="21" TopLine="123"/>
-      </Position>
-      <Position>
-        <Filename Value="fp_cimgui.pas"/>
-        <Caret Line="9" Column="20"/>
-      </Position>
-      <Position>
-        <Filename Value="fp_cimgui_impl.pas"/>
-        <Caret Line="146" Column="30" TopLine="126"/>
-      </Position>
-      <Position>
-        <Filename Value="fp_cimgui_impl.pas"/>
-        <Caret Line="147" Column="29" TopLine="115"/>
-      </Position>
-      <Position>
-        <Filename Value="fp_cimgui_impl.pas"/>
-        <Caret Line="171" TopLine="151"/>
-      </Position>
       <Position>
         <Filename Value="fp_cimgui_impl.pas"/>
         <Caret Line="148" Column="25" TopLine="115"/>
@@ -155,10 +96,83 @@
         <Filename Value="project1.lpr"/>
         <Caret Line="12"/>
       </Position>
+      <Position>
+        <Filename Value="project1.lpr"/>
+        <Caret Line="54" Column="39" TopLine="32"/>
+      </Position>
+      <Position>
+        <Filename Value="project1.lpr"/>
+        <Caret Line="6" Column="3"/>
+      </Position>
+      <Position>
+        <Filename Value="project1.lpr"/>
+        <Caret Line="42" Column="80" TopLine="23"/>
+      </Position>
+      <Position>
+        <Filename Value="project1.lpr"/>
+        <Caret Line="113" Column="105" TopLine="90"/>
+      </Position>
+      <Position>
+        <Filename Value="project1.lpr"/>
+        <Caret Line="94" Column="30" TopLine="69"/>
+      </Position>
+      <Position>
+        <Filename Value="project1.lpr"/>
+        <Caret Line="90" TopLine="74"/>
+      </Position>
+      <Position>
+        <Filename Value="project1.lpr"/>
+        <Caret Line="107" Column="87" TopLine="87"/>
+      </Position>
+      <Position>
+        <Filename Value="project1.lpr"/>
+        <Caret Line="105" Column="42" TopLine="76"/>
+      </Position>
+      <Position>
+        <Filename Value="project1.lpr"/>
+        <Caret Line="84" Column="84" TopLine="78"/>
+      </Position>
+      <Position>
+        <Filename Value="project1.lpr"/>
+        <Caret Line="9" Column="36"/>
+      </Position>
+      <Position>
+        <Filename Value="fp_cimgui.pas"/>
+        <Caret Line="4475" Column="18" TopLine="4455"/>
+      </Position>
+      <Position>
+        <Filename Value="project1.lpr"/>
+        <Caret Line="24" Column="14" TopLine="13"/>
+      </Position>
+      <Position>
+        <Filename Value="project1.lpr"/>
+        <Caret Line="80" Column="24" TopLine="57"/>
+      </Position>
+      <Position>
+        <Filename Value="project1.lpr"/>
+        <Caret Line="58" Column="14" TopLine="31"/>
+      </Position>
+      <Position>
+        <Filename Value="project1.lpr"/>
+        <Caret Line="25" Column="76" TopLine="15"/>
+      </Position>
     </JumpHistory>
     <RunParams>
       <FormatVersion Value="2"/>
-      <Modes ActiveMode=""/>
+      <Modes ActiveMode="default">
+        <Mode Name="default">
+          <local>
+            <LaunchingApplication Use="True"/>
+          </local>
+        </Mode>
+      </Modes>
     </RunParams>
+    <HistoryLists>
+      <List Name="WorkingDirectory" Type="File" Count="1"/>
+      <List Name="LaunchingApplication" Type="File" Count="1">
+        <Item1 Value="/usr/bin/gnome-terminal -t &apos;Lazarus Run Output&apos; -- $(LazarusDir)/tools/runwait.sh $(TargetCmdLine)"/>
+      </List>
+      <List Name="CommandLineParameters" Count="1"/>
+    </HistoryLists>
   </ProjectSession>
 </CONFIG>

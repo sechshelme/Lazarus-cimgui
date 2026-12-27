@@ -6,8 +6,6 @@ type
   Tsize_t = SizeUInt;
   Psize_t = ^Tsize_t;
 
-  Tuint32_t=UInt32;
-
   PFILE = type Pointer;
 
   Tva_list = type Pointer; // ????

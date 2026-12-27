@@ -1912,20 +1912,21 @@ type
   TImGuiMemFreeFunc = procedure(ptr: pointer; user_data: pointer); cdecl;
 
   TImVec2_c = record
-    x: single;
-    y: single;
+    case byte of
+      1: (x, y: single);
+      2: (items: array[0..1] of single);
   end;
 
   TImVec4_c = record
-    x: single;
-    y: single;
-    z: single;
-    w: single;
+    case byte of
+      1: (x, y, z, w: single);
+      2: (items: array[0..3] of single);
   end;
 
   TImRect_c = record
-    Min: TImVec2_c;
-    Max: TImVec2_c;
+    case byte of
+      1: (Min, Max: TImVec2_c;);
+      2: (items: array[0..3] of single);
   end;
 
   TImTextureRef_c = record
@@ -4632,11 +4633,11 @@ procedure igTextWrapped(fmt: Pchar); cdecl; varargs; external libcimgui;
 procedure igTextWrapped0(fmt: Pchar); cdecl; external libcimgui;
 
 procedure igTextWrappedV(fmt: Pchar; args: Tva_list); cdecl; external libcimgui;
-procedure igLabelText(_label: Pchar; fmt: Pchar); cdecl;varargs; external libcimgui;
+procedure igLabelText(_label: Pchar; fmt: Pchar); cdecl; varargs; external libcimgui;
 procedure igLabelText0(_label: Pchar; fmt: Pchar); cdecl; external libcimgui;
 
 procedure igLabelTextV(_label: Pchar; fmt: Pchar; args: Tva_list); cdecl; external libcimgui;
-procedure igBulletText(fmt: Pchar); cdecl;varargs; external libcimgui;
+procedure igBulletText(fmt: Pchar); cdecl; varargs; external libcimgui;
 procedure igBulletText0(fmt: Pchar); cdecl; external libcimgui;
 
 procedure igBulletTextV(fmt: Pchar; args: Tva_list); cdecl; external libcimgui;

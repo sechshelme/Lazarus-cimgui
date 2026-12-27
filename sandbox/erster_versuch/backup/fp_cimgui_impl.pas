@@ -7,6 +7,14 @@ uses
   fp_glfw3;
 
 
+  {$define CIMGUI_USE_GLFW}
+  {$define CIMGUI_USE_OPENGL3}
+
+//  {$define CIMGUI_USE_OPENGL2}
+//  {$define CIMGUI_USE_SDL2}
+//  {$define CIMGUI_USE_SDL3}
+//  {$define CIMGUI_USE_VULKAN}
+
 const
   {$IFDEF Linux}
   libcimgui_glfw = 'cimgui_glfw';
